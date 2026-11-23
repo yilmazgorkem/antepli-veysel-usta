@@ -4,6 +4,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 8080;
 const HOST = '0.0.0.0';
+const SERVICE_UNAVAILABLE = true;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -24,6 +25,12 @@ const server = http.createServer((req, res) => {
   if (req.url === '/health' || req.url === '/healthz') {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('OK');
+    return;
+  }
+
+  if (SERVICE_UNAVAILABLE) {
+    res.writeHead(503, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<html><head><title>503 Service Temporarily Unavailable</title></head><body><center><h1>503 Service Temporarily Unavailable</h1></center></body></html>');
     return;
   }
 
