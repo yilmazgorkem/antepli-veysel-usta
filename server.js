@@ -29,8 +29,8 @@ const server = http.createServer((req, res) => {
   }
 
   if (SERVICE_UNAVAILABLE) {
-    res.writeHead(503, { 'Content-Type': 'text/html; charset=utf-8' });
-    res.end('<html><head><title>503 Service Temporarily Unavailable</title></head><body><center><h1>503 Service Temporarily Unavailable</h1></center></body></html>');
+    res.writeHead(503);
+    res.end();
     return;
   }
 
