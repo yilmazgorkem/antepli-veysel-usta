@@ -4,7 +4,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 8080;
 const HOST = '0.0.0.0';
-const SERVICE_UNAVAILABLE = true;
+const SERVICE_UNAVAILABLE = false;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
